@@ -69,12 +69,24 @@ function ApplyLeave() {
 
   return (
     <main className="page-shell apply-page">
-      <header className="apply-heading"><div><p className="section-eyebrow">Time away</p><h1>Apply for leave</h1><p>Request time off from work.</p></div></header>
+      <header className="apply-heading">
+        <div>
+          <p className="section-eyebrow">Time away</p>
+          <h1>Apply for leave</h1>
+          <p>Request time off from work.</p>
+        </div>
+      </header>
+
       <section className="apply-panel" aria-labelledby="apply-form-title">
-        <div className="apply-panel-heading"><h2 id="apply-form-title">Leave request</h2><p>Choose your dates and tell us briefly why you need time away.</p></div>
+        <div className="apply-panel-heading">
+          <h2 id="apply-form-title">Leave request</h2>
+          <p>Choose your dates and tell us briefly why you need time away.</p>
+        </div>
+        
         {success && <div className="apply-success" role="status">Leave request submitted successfully. Redirecting to your dashboard...</div>}
         {error && <div className="apply-error" role="alert">{error}</div>}
         {balanceError && <div className="apply-error" role="alert">{balanceError} You can select a leave type, but your balance must be available before submitting.</div>}
+
         <form onSubmit={handleSubmit} noValidate>
           <LeaveTypeSelect types={types} value={form.leaveType} onChange={updateForm} error={errors.leaveType} />
           <LeaveBalanceInfo balance={selectedBalance} requestedDays={workingDays} />
@@ -82,7 +94,10 @@ function ApplyLeave() {
           <div className="working-days" aria-live="polite"><span>Working days</span><strong>{workingDays}</strong><small>Weekends are excluded</small></div>
           <div className="apply-field"><label htmlFor="reason">Reason</label><textarea id="reason" name="reason" rows="5" maxLength="500" value={form.reason} onChange={updateForm} aria-invalid={Boolean(errors.reason)} placeholder="Add a short explanation" /> <div className="reason-meta"><span className={errors.reason ? 'apply-field-error' : ''}>{errors.reason}</span><small>{form.reason.length}/500</small></div></div>
           <FileUpload file={file} onChange={(event) => setFile(event.target.files[0] || null)} />
-          <div className="apply-actions"><button className="apply-cancel" type="button" onClick={() => navigate('/dashboard')}>Cancel</button><button className="apply-primary" type="submit" disabled={submitting || success}>{submitting ? 'Submitting...' : 'Submit request'}</button></div>
+          <div className="apply-actions">
+            <button className="apply-cancel" type="button" onClick={() => navigate('/dashboard')}>Cancel</button>
+            <button className="apply-primary" type="submit" disabled={submitting || success}>{submitting ? 'Submitting...' : 'Submit request'}</button>
+          </div>
         </form>
       </section>
     </main>
