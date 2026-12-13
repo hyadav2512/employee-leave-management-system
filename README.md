@@ -11,9 +11,9 @@ Deploy the frontend and backend as two Vercel projects from this repository.
 3. Leave the framework as **Other** and deploy.
 4. Add these environment variables:
 	- `JWT_SECRET`: a long random production secret
-	- `FRONTEND_URL`: the deployed frontend URL
+	- `FRONTEND_URL`: the exact frontend origin, such as `https://your-frontend.vercel.app` (no path)
 
-The backend exposes its serverless handler from `server/api/index.js`. The deployed API URL will be similar to `https://your-api.vercel.app`.
+The backend exposes its Express app through `server/api/[...path].js`, so nested endpoints such as `/api/auth/login` reach the app. The deployed API URL will be similar to `https://your-api.vercel.app`.
 
 ### Frontend project
 
@@ -27,6 +27,8 @@ The backend exposes its serverless handler from `server/api/index.js`. The deplo
 5. Deploy.
 
 The root `vercel.json` keeps React Router routes working after refresh.
+
+Use the frontend's stable production domain when opening the app. Preview deployments protected by Vercel Authentication redirect static assets such as `manifest.json` to Vercel's sign-in page; either use an unprotected deployment or disable Deployment Protection for the preview. If testing from a preview URL, set the backend's `FRONTEND_URL` to that exact origin and redeploy the backend.
 
 ### Important storage note
 
