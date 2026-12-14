@@ -13,7 +13,7 @@ Deploy the frontend and backend as two Vercel projects from this repository.
 	- `JWT_SECRET`: a long random production secret
 	- `FRONTEND_URL`: the exact frontend origin, such as `https://your-frontend.vercel.app` (no path)
 
-The backend exposes its Express app through `server/api/[...path].js`, so nested endpoints such as `/api/auth/login` reach the app. The deployed API URL will be similar to `https://your-api.vercel.app`.
+The backend exposes its Express app through `server/api/index.js`. Its `server/vercel.json` rewrite forwards nested API requests such as `/api/auth/login` to that function. The deployed API URL will be similar to `https://your-api.vercel.app`.
 
 ### Frontend project
 
