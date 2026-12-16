@@ -4,6 +4,11 @@
 .eyebrow { margin: 0 0 10px; color: #236b70; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
 .login-panel h1 { margin: 0; color: #173c45; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; }
 .login-intro { margin: 14px 0 32px; color: #647b80; line-height: 1.5; }
+.demo-access { margin: -12px 0 28px; }
+.demo-login-button { width: 100%; padding: 13px; border: 1px solid #236b70; border-radius: 4px; background: #fff; color: #236b70; cursor: pointer; font-weight: 700; }
+.demo-login-button:hover:not(:disabled) { background: #eef7f6; }
+.demo-login-button:disabled { cursor: wait; opacity: 0.65; }
+.demo-access p { margin: 8px 0 0; color: #647b80; font-size: 0.82rem; text-align: center; }
 .form-field { margin-bottom: 20px; }
 .form-field label { display: block; margin-bottom: 8px; color: #29464c; font-size: 0.9rem; font-weight: 700; }
 .form-field input { width: 100%; padding: 13px 14px; border: 1px solid #bdd0d1; border-radius: 4px; background: #fff; color: #193239; outline: none; }

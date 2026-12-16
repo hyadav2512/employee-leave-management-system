@@ -5,6 +5,7 @@ import { clearAuthError, login } from '../../store/slices/authSlice';
 import './Login.css';
 
 const initialForm = { email: '', password: '' };
+const demoCredentials = { email: 'employee@company.com', password: 'password123' };
 
 function Login() {
   const [form, setForm] = useState(initialForm);
@@ -31,13 +32,22 @@ function Login() {
     if (error) dispatch(clearAuthError());
   };
 
+  const submitLogin = async (credentials) => {
+    const result = await dispatch(login(credentials));
+    if (login.fulfilled.match(result)) navigate('/dashboard');
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     const errors = validate();
     setValidationErrors(errors);
     if (Object.keys(errors).length) return;
-    const result = await dispatch(login(form));
-    if (login.fulfilled.match(result)) navigate('/dashboard');
+    await submitLogin(form);
+  };
+
+  const handleDemoLogin = async () => {
+    setValidationErrors({});
+    await submitLogin(demoCredentials);
   };
 
   return (
@@ -47,6 +57,12 @@ function Login() {
         <p className="eyebrow">Employee portal</p>
         <h1 id="login-heading">Employee Leave Management</h1>
         <p className="login-intro">Sign in to manage your leave and time away.</p>
+        <div className="demo-access">
+          <button className="demo-login-button" type="button" onClick={handleDemoLogin} disabled={loading}>
+            {loading ? 'Signing in...' : 'Try the demo account'}
+          </button>
+          <p>No registration needed.</p>
+        </div>
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-field">
             <label htmlFor="email">Email</label>
